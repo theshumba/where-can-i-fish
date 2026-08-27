@@ -357,7 +357,7 @@ footer b{color:var(--ink-soft);font-weight:600}
 <footer><div class="wrap">
   <div><b>Where the data comes from.</b> Water data © OpenStreetMap contributors, ODbL. · River levels from the Environment Agency real-time data API (Beta), Open Government Licence v3. · Place and postcode lookup from postcodes.io, ONS data, Open Government Licence v3.</div>
   <div><b>Only what is recorded.</b> Access, price and species come from OpenStreetMap and are missing for most waters. Where a field reads “Not recorded”, nobody has recorded it yet, and that gap is the roadmap. Every water links to its OpenStreetMap element so anyone can check or correct it.</div>
-  <div><b>This is guidance, not law.</b> Every rule shown would link to the document it came from, because a wrong answer here means a prosecution, not a blank session.</div>
+  <div><b>This is guidance, not law.</b> Check the byelaws and the fishery's own rules before you fish, because a wrong answer here means a prosecution, not a blank session.</div>
 </div></footer>
 
 <div class="sheet-bg" id="sheetbg" role="dialog" aria-modal="true" aria-labelledby="sheetname">
@@ -488,24 +488,24 @@ function render(){
   shown = all.slice(0, MAX_CARDS);
   grid.innerHTML = shown.map(card).join('');
 
-  const more = all.length > MAX_CARDS ? `, nearest ${MAX_CARDS} shown` : '';
+  const capped = all.length > MAX_CARDS;
   const word = all.length === 1 ? 'water' : 'waters';
 
   if (place){
     rtitle.textContent = `Waters near ${place.name}`;
     rcount.textContent = all.length
-      ? `${num(all.length)} ${word} within ${RADIUS_KM} km${more}`
+      ? `${num(all.length)} ${word} within ${RADIUS_KM} km` + (capped ? `, nearest ${MAX_CARDS} shown` : '')
       : `nothing within ${RADIUS_KM} km`;
     emptyHead.textContent = 'No waters recorded near there';
     emptyMsg.textContent = `Nothing in OpenStreetMap within ${RADIUS_KM} km of ${place.name}. That is a gap in the map, not proof there is no fishing.`;
   } else if (query){
     rtitle.textContent = `Waters matching “${query}”`;
-    rcount.textContent = all.length ? `${num(all.length)} ${word}${all.length > MAX_CARDS ? `, first ${MAX_CARDS} shown` : ''}` : 'nothing matches';
+    rcount.textContent = all.length ? `${num(all.length)} ${word}` + (capped ? `, first ${MAX_CARDS} shown` : '') : 'nothing matches';
     emptyHead.textContent = 'Nothing matches that';
     emptyMsg.textContent = 'No place of that name, and no water with it in the name, the operator or the species list. Try a town or a postcode.';
   } else {
     rtitle.textContent = 'Every water in the register';
-    rcount.textContent = `${num(all.length)} ${word}${more}`;
+    rcount.textContent = `${num(all.length)} ${word}` + (capped ? `, first ${MAX_CARDS} shown` : '');
     emptyHead.textContent = 'Nothing to show';
     emptyMsg.textContent = 'No water matches those filters.';
   }
