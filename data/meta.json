@@ -1,0 +1,31 @@
+{
+  "count": 636,
+  "harvested": "2026-08-27T18:27:57Z",
+  "breakdown": {
+    "unknown": 370,
+    "ticket": 79,
+    "free": 70,
+    "club": 81,
+    "private": 33,
+    "syndicate": 3
+  },
+  "kinds": {
+    "Water": 136,
+    "Stillwater": 289,
+    "Fishery": 155,
+    "Reservoir": 22,
+    "River": 4,
+    "Canal": 1,
+    "Fishing platform": 29
+  },
+  "withPrice": 1,
+  "withSpecies": 2,
+  "withOperator": 54,
+  "withWebsite": 107,
+  "withPhone": 33,
+  "licences": {
+    "waters": "Water data © OpenStreetMap contributors, ODbL.",
+    "levels": "River levels from the Environment Agency real-time data API (Beta), Open Government Licence v3.",
+    "places": "Place and postcode lookup from postcodes.io, ONS data, Open Government Licence v3."
+  }
+}

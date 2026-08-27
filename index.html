@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Can I Fish · UK waters, access and rules</title>
+<meta name="description" content="Every UK fishing water, who controls it, what it costs to get on, and the rules that apply. Free.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23EAEEEC'/%3E%3Cpath d='M2 15c2.6 0 2.6-2.4 5.2-2.4S9.8 15 12.4 15s2.6-2.4 5.2-2.4S20.2 15 22 15' stroke='%231D5C77' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M12 3.2 14 8h-4l2-4.8Z' fill='%23B4551F'/%3E%3Cpath d='M12 8v3.6' stroke='%23B4551F' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Archivo:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EAEEEC;
+  --card:#FBFCFC;
+  --ink:#131E1C;
+  --ink-soft:#54635F;
+  --ink-faint:#8A9793;
+  --rule:#D3DAD7;
+  --water:#1D5C77;
+  --water-wash:#DEEAF0;
+  --reed:#3F6F3A;
+  --reed-wash:#E2EDE0;
+  --clay:#B4551F;
+  --clay-wash:#F5E5DA;
+  --shut:#8E3A2B;
+  --shut-wash:#F3E0DC;
+  --stone:#5B5F52;
+  --stone-wash:#E8E9E3;
+  --max:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Archivo',system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+a{color:var(--water)}
+
+/* ---------- notice ---------- */
+.notice{
+  background:var(--ink);color:#DCE4E1;
+  font-size:13px;letter-spacing:.01em;padding:9px 0;
+}
+.notice .wrap{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.notice b{font-family:'Space Mono',monospace;font-weight:700;color:#F0B37E}
+
+/* ---------- masthead ---------- */
+.mast{border-bottom:1px solid var(--rule);background:var(--card)}
+.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px}
+.mark{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+.mark svg{display:block;flex:none}
+.mark span{font-family:'Bitter',Georgia,serif;font-weight:800;font-size:18px;letter-spacing:-.015em}
+.mast nav{display:flex;gap:20px;font-size:14px;font-weight:500}
+.mast nav a{color:var(--ink-soft);text-decoration:none}
+.mast nav a:hover{color:var(--water)}
+@media(max-width:620px){.mast nav{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 40px}
+.hero h1{
+  font-family:'Bitter',Georgia,serif;font-weight:800;
+  font-size:clamp(34px,6.4vw,58px);line-height:1.02;letter-spacing:-.028em;
+  max-width:15ch;
+}
+.hero h1 em{font-style:normal;color:var(--water)}
+.hero .sub{
+  margin-top:18px;max-width:52ch;font-size:clamp(16px,2.1vw,18.5px);
+  color:var(--ink-soft);line-height:1.5;
+}
+
+/* ---------- search ---------- */
+.search{margin-top:28px;max-width:560px}
+.search-row{display:flex;gap:8px}
+.search input{
+  flex:1;font-family:inherit;font-size:16px;color:var(--ink);
+  background:var(--card);border:1.5px solid var(--rule);border-radius:3px;
+  padding:14px 15px;outline:none;
+}
+.search input::placeholder{color:var(--ink-faint)}
+.search input:focus{border-color:var(--water);box-shadow:0 0 0 3px var(--water-wash)}
+.search button{
+  font-family:inherit;font-size:15px;font-weight:600;color:var(--card);
+  background:var(--water);border:1.5px solid var(--water);border-radius:3px;
+  padding:0 22px;cursor:pointer;
+}
+.search button:hover{background:#17495e;border-color:#17495e}
+.hints{margin-top:11px;font-size:13.5px;color:var(--ink-faint)}
+.hints button{
+  font:inherit;font-size:13.5px;background:none;border:none;padding:0;
+  color:var(--water);cursor:pointer;text-decoration:underline;text-underline-offset:2px;
+}
+.chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips:empty{margin-top:0}
+.chips .lbl{font-size:13px;color:var(--ink-faint)}
+.chips .chip{
+  font:inherit;font-size:13.5px;font-weight:500;color:var(--ink);
+  background:var(--card);border:1px solid var(--rule);border-radius:2px;
+  padding:6px 11px;cursor:pointer;
+}
+.chips .chip:hover{border-color:var(--water);color:var(--water)}
+.chips .chip:focus-visible{outline:2px solid var(--water);outline-offset:2px}
+
+/* ---------- legend ---------- */
+.legend{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--card);padding:22px 0}
+.legend h2{
+  font-family:'Space Mono',monospace;font-weight:700;font-size:11.5px;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:14px;
+}
+.keys{display:flex;flex-wrap:wrap;gap:8px}
+.key{
+  display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:500;
+  border:1px solid var(--rule);border-radius:2px;padding:6px 11px 6px 8px;background:var(--paper);
+  cursor:pointer;
+}
+.key:hover{border-color:var(--ink-faint)}
+.key[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.d-open{background:var(--reed)}
+.d-ticket{background:var(--water)}
+.d-club{background:var(--clay)}
+.d-synd{background:var(--stone)}
+.d-shut{background:var(--shut)}
+.d-unknown{background:var(--ink-faint)}
+
+/* ---------- results ---------- */
+.results{padding:34px 0 60px}
+.rhead{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+.rhead h2{font-family:'Bitter',Georgia,serif;font-weight:600;font-size:21px;letter-spacing:-.015em}
+.count{font-family:'Space Mono',monospace;font-size:12.5px;color:var(--ink-faint)}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(316px,1fr))}
+
+/* permit card, the signature element */
+.permit{
+  position:relative;background:var(--card);border:1px solid var(--rule);border-radius:3px;
+  padding:18px 18px 16px 26px;text-align:left;width:100%;font:inherit;color:inherit;
+  cursor:pointer;display:block;
+}
+/* perforated stub edge */
+.permit::before{
+  content:"";position:absolute;left:11px;top:12px;bottom:12px;width:2px;
+  background-image:radial-gradient(circle,var(--rule) 1px,transparent 1.2px);
+  background-size:2px 7px;background-repeat:repeat-y;
+}
+.permit:hover{border-color:var(--ink-faint)}
+.permit:focus-visible{outline:2px solid var(--water);outline-offset:2px}
+
+.p-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.p-name{font-family:'Bitter',Georgia,serif;font-weight:600;font-size:17.5px;letter-spacing:-.012em;line-height:1.22}
+.p-where{margin-top:3px;font-size:13px;color:var(--ink-faint)}
+.stamp{
+  flex:none;font-family:'Space Mono',monospace;font-weight:700;font-size:10.5px;
+  letter-spacing:.07em;text-transform:uppercase;padding:4px 8px;border-radius:2px;white-space:nowrap;
+}
+.s-open{background:var(--reed-wash);color:var(--reed)}
+.s-ticket{background:var(--water-wash);color:var(--water)}
+.s-club{background:var(--clay-wash);color:var(--clay)}
+.s-synd{background:var(--stone-wash);color:var(--stone)}
+.s-shut{background:var(--shut-wash);color:var(--shut)}
+.s-unknown{background:var(--stone-wash);color:var(--ink-faint)}
+
+.p-species{margin-top:12px;font-size:13.5px;color:var(--ink-soft);line-height:1.4}
+.p-foot{
+  margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule);
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+}
+.p-price{font-family:'Bitter',Georgia,serif;font-weight:600;font-size:15px}
+.p-price small{font-family:'Archivo';font-weight:400;font-size:12.5px;color:var(--ink-faint)}
+.p-price .faint{font-family:'Archivo';font-weight:400;font-size:13px}
+.p-ref{font-family:'Space Mono',monospace;font-size:11.5px;color:var(--ink-faint)}
+
+.empty{padding:44px 0;text-align:center;color:var(--ink-soft)}
+.empty strong{display:block;font-family:'Bitter',Georgia,serif;font-size:18px;margin-bottom:6px;color:var(--ink)}
+
+/* ---------- detail ---------- */
+.sheet-bg{
+  position:fixed;inset:0;background:rgba(19,30,28,.44);
+  display:none;align-items:flex-end;justify-content:center;z-index:40;
+}
+.sheet-bg.on{display:flex}
+@media(min-width:760px){.sheet-bg{align-items:center}}
+.sheet{
+  background:var(--paper);width:100%;max-width:620px;max-height:92vh;overflow-y:auto;
+  border-radius:6px 6px 0 0;
+}
+@media(min-width:760px){.sheet{border-radius:4px}}
+.sheet-head{
+  position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--rule);
+  padding:18px 22px;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
+}
+.sheet-head h3{font-family:'Bitter',Georgia,serif;font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.15}
+.sheet-head p{margin-top:4px;font-size:13.5px;color:var(--ink-faint)}
+.shut-x{
+  flex:none;background:none;border:1px solid var(--rule);border-radius:2px;
+  width:32px;height:32px;cursor:pointer;font-size:17px;line-height:1;color:var(--ink-soft);
+}
+.shut-x:hover{border-color:var(--ink-faint);color:var(--ink)}
+.sheet-body{padding:22px}
+
+.answer{
+  background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--water);
+  border-radius:2px;padding:15px 17px;margin-bottom:22px;
+}
+.answer .q{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
+.answer .a{margin-top:6px;font-family:'Bitter',Georgia,serif;font-weight:600;font-size:17px;line-height:1.35}
+
+.block{margin-bottom:22px}
+.block h4{
+  font-family:'Space Mono',monospace;font-weight:700;font-size:11px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-faint);margin-bottom:10px;
+}
+.rows{border:1px solid var(--rule);border-radius:2px;overflow:hidden;background:var(--card)}
+.row{display:flex;gap:14px;padding:11px 14px;border-bottom:1px solid var(--rule);font-size:14.5px}
+.row:last-child{border-bottom:none}
+.row dt{flex:none;width:126px;color:var(--ink-faint);font-size:13.5px}
+.row dd{flex:1;font-weight:500}
+.yes{color:var(--reed);font-weight:600}
+.no{color:var(--shut);font-weight:600}
+.faint{color:var(--ink-faint);font-weight:400}
+.row dd a{word-break:break-word}
+
+.gauge{
+  background:var(--card);border:1px solid var(--rule);border-radius:2px;padding:14px 16px;
+  display:flex;align-items:center;gap:16px;
+}
+.gauge-read{font-family:'Space Mono',monospace;font-weight:700;font-size:26px;line-height:1;color:var(--water)}
+.gauge-read span{font-size:13px;color:var(--ink-faint);font-weight:400}
+.gauge-txt{font-size:13.5px;color:var(--ink-soft);line-height:1.4}
+.gauge-txt b{display:block;color:var(--ink);font-weight:600;font-size:14px}
+
+.src{font-size:12.5px;color:var(--ink-faint);line-height:1.5;padding-top:4px}
+
+/* ---------- how it pays ---------- */
+.pays{background:var(--card);border-top:1px solid var(--rule);padding:52px 0}
+.pays h2{font-family:'Bitter',Georgia,serif;font-weight:800;font-size:clamp(24px,3.6vw,32px);letter-spacing:-.022em;max-width:20ch}
+.pays .lede{margin-top:12px;max-width:56ch;color:var(--ink-soft);font-size:16.5px}
+.paths{margin-top:30px;display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+@media(min-width:720px){.paths{grid-template-columns:repeat(3,1fr)}}
+.path{background:var(--card);padding:20px 19px}
+.path .n{font-family:'Space Mono',monospace;font-weight:700;font-size:11px;letter-spacing:.12em;color:var(--clay)}
+.path h3{margin-top:9px;font-family:'Bitter',Georgia,serif;font-weight:600;font-size:17px;letter-spacing:-.012em}
+.path p{margin-top:8px;font-size:14px;color:var(--ink-soft);line-height:1.5}
+.path .ev{
+  margin-top:11px;padding-top:10px;border-top:1px dashed var(--rule);
+  font-size:12.5px;color:var(--ink-faint);line-height:1.45;
+}
+
+/* ---------- foot ---------- */
+footer{padding:34px 0 46px;font-size:13px;color:var(--ink-faint);line-height:1.6}
+footer .wrap>div+div{margin-top:10px}
+footer b{color:var(--ink-soft);font-weight:600}
+
+@media(prefers-reduced-motion:no-preference){
+  .hero h1,.hero .sub,.search{animation:rise .5s cubic-bezier(.2,.7,.3,1) both}
+  .hero .sub{animation-delay:.05s}
+  .search{animation-delay:.1s}
+  @keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+
+<div class="notice"><div class="wrap">
+  <b>REAL DATA</b><span id="noticetext">Loading the register.</span>
+</div></div>
+
+<header class="mast"><div class="wrap">
+  <a class="mark" href="#">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M2 15c2.6 0 2.6-2.4 5.2-2.4S9.8 15 12.4 15s2.6-2.4 5.2-2.4S20.2 15 22 15" stroke="#1D5C77" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M2 20c2.6 0 2.6-2.4 5.2-2.4S9.8 20 12.4 20s2.6-2.4 5.2-2.4S20.2 20 22 20" stroke="#1D5C77" stroke-width="1.7" stroke-linecap="round" opacity=".45"/>
+      <path d="M12 3.2 14 8h-4l2-4.8Z" fill="#B4551F"/>
+      <path d="M12 8v3.4" stroke="#B4551F" stroke-width="1.7" stroke-linecap="round"/>
+    </svg>
+    <span>Where Can I Fish</span>
+  </a>
+  <nav>
+    <a href="#waters">Waters</a>
+    <a href="#rules">Close season</a>
+    <a href="#pays">About</a>
+  </nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>Who owns this bank, and <em>can you fish it?</em></h1>
+  <p class="sub">Every UK water, who controls it, what a ticket costs, and the rules that actually apply once you get there. No catch map, no spot burning, no account.</p>
+
+  <div class="search">
+    <div class="search-row">
+      <input id="q" type="search" placeholder="A water, a river, or a town" aria-label="Search waters">
+      <button id="go">Search</button>
+    </div>
+    <p class="hints">Try
+      <button data-try="Chesham">Chesham</button>,
+      <button data-try="Norwich">Norwich</button>,
+      <button data-try="syndicate">syndicate</button> or
+      <button data-try="free fishing">free fishing</button>.
+    </p>
+    <div class="chips" id="chips"></div>
+  </div>
+</div></section>
+
+<section class="legend" id="rules"><div class="wrap">
+  <h2>Filter by how you get on</h2>
+  <div class="keys" id="keys">
+    <button class="key" data-k="free" aria-pressed="false"><i class="dot d-open"></i>Free fishing</button>
+    <button class="key" data-k="ticket" aria-pressed="false"><i class="dot d-ticket"></i>Ticket or permit</button>
+    <button class="key" data-k="club" aria-pressed="false"><i class="dot d-club"></i>Club water</button>
+    <button class="key" data-k="syndicate" aria-pressed="false"><i class="dot d-synd"></i>Syndicate</button>
+    <button class="key" data-k="private" aria-pressed="false"><i class="dot d-shut"></i>No public access</button>
+    <button class="key" data-k="unknown" aria-pressed="false"><i class="dot d-unknown"></i>Access not recorded</button>
+  </div>
+</div></section>
+
+<section class="results" id="waters"><div class="wrap">
+  <div class="rhead">
+    <h2 id="rtitle">Waters near Chesham</h2>
+    <span class="count" id="rcount"></span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">
+    <strong id="emptyhead">Loading the register</strong>
+    <span id="emptymsg">Fetching every named UK fishing water from OpenStreetMap.</span>
+  </div>
+</div></section>
+
+<section class="pays" id="pays"><div class="wrap">
+  <h2>The site stays free. Here is what it sells.</h2>
+  <p class="lede">Access information is public but badly organised, so aggregating it burns nobody's swim. The pages are the distribution. Three things can be sold on top, in the order they become possible.</p>
+  <div class="paths">
+    <div class="path">
+      <div class="n">FIRST</div>
+      <h3>Fisheries pay to be found</h3>
+      <p>A venue with empty pegs on a Tuesday wants anglers. A paid listing puts its ticket price, booking line and stock in front of someone already searching for a water in that county.</p>
+      <div class="ev">Precedent: Fisheries.co.uk sells fishery advertising today, and Carp HQ launches with a paid Premium Fisheries tier.</div>
+    </div>
+    <div class="path">
+      <div class="n">SECOND</div>
+      <h3>Tackle affiliate, honestly small</h3>
+      <p>Gear links against species and method pages. Real, but thin, and it should never bend what a water page says.</p>
+      <div class="ev">Angling Direct turned over £103.9m last year and made £2.9m before tax, a 2.8% margin. Retail commission is not a business on its own.</div>
+    </div>
+    <div class="path">
+      <div class="n">LATER</div>
+      <h3>An offline tier, once there is an audience</h3>
+      <p>Rules and access work at the bank, five miles from a signal. That is worth paying for, but only after the free pages have proved people come.</p>
+      <div class="ev">The AllTrails path: free trail pages ranked on Google for years, twelve staff as late as 2018, then a paid tier. One million subscribers came in year eleven.</div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><b>Where the data comes from.</b> Water data © OpenStreetMap contributors, ODbL. · River levels from the Environment Agency real-time data API (Beta), Open Government Licence v3. · Place and postcode lookup from postcodes.io, ONS data, Open Government Licence v3.</div>
+  <div><b>Only what is recorded.</b> Access, price and species come from OpenStreetMap and are missing for most waters. Where a field reads “Not recorded”, nobody has recorded it yet, and that gap is the roadmap. Every water links to its OpenStreetMap element so anyone can check or correct it.</div>
+  <div><b>This is guidance, not law.</b> Every rule shown would link to the document it came from, because a wrong answer here means a prosecution, not a blank session.</div>
+</div></footer>
+
+<div class="sheet-bg" id="sheetbg" role="dialog" aria-modal="true" aria-labelledby="sheetname">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+/* ------------------------------------------------------------------
+   Where Can I Fish.
+   Waters: OpenStreetMap via Overpass, ODbL.
+   River levels: Environment Agency real-time data API (Beta), OGL v3.
+   Places and postcodes: postcodes.io, ONS data, OGL v3.
+   Nothing on this page is invented. A field nobody has recorded
+   says "Not recorded" rather than guessing.
+------------------------------------------------------------------- */
+
+const TODAY = new Date();
+const EA = 'https://environment.data.gov.uk/flood-monitoring/id/stations';
+const PIO = 'https://api.postcodes.io';
+const RADIUS_KM = 40;
+const GAUGE_KM = 10;
+const MAX_CARDS = 60;
+
+const STAMP_CLASS = {
+  free:'s-open', ticket:'s-ticket', club:'s-club',
+  syndicate:'s-synd', private:'s-shut', unknown:'s-unknown'
+};
+
+/* rivers, streams and drains carry the statutory close season.
+   stillwaters, reservoirs and canals do not. anything else is not known. */
+const CLOSE_SEASON_KIND = { River:'applies', Stillwater:'exempt', Reservoir:'exempt', Canal:'exempt' };
+
+let WATERS = [];
+let META = null;
+let shown = [];
+let pendingPlaces = [];
+let filters = new Set();
+let query = '';
+let place = null;          /* { name, county, lat, lon } */
+let sheetToken = 0;
+
+const grid      = document.getElementById('grid');
+const empty     = document.getElementById('empty');
+const emptyHead = document.getElementById('emptyhead');
+const emptyMsg  = document.getElementById('emptymsg');
+const rcount    = document.getElementById('rcount');
+const rtitle    = document.getElementById('rtitle');
+const chips     = document.getElementById('chips');
+const noticeTxt = document.getElementById('noticetext');
+
+function esc(s){
+  return String(s == null ? '' : s)
+    .replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+function num(n){ return Number(n).toLocaleString('en-GB'); }
+function faint(t){ return `<span class="faint">${esc(t)}</span>`; }
+
+/* England statutory coarse close season on rivers: 15 March to 15 June inclusive. */
+function inCloseSeason(d){
+  const m = d.getMonth(), day = d.getDate();
+  if (m === 2 && day >= 15) return true;
+  if (m === 3 || m === 4) return true;
+  if (m === 5 && day <= 15) return true;
+  return false;
+}
+const CLOSED_NOW = inCloseSeason(TODAY);
+const TODAY_LONG = TODAY.toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+
+function haversine(aLat, aLon, bLat, bLon){
+  const R = 6371, t = Math.PI / 180;
+  const dLat = (bLat - aLat) * t, dLon = (bLon - aLon) * t;
+  const h = Math.sin(dLat/2) ** 2 +
+            Math.cos(aLat*t) * Math.cos(bLat*t) * Math.sin(dLon/2) ** 2;
+  return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+/* ---------------- selection ---------------- */
+
+function selected(){
+  let list = WATERS;
+  if (filters.size) list = list.filter(w => filters.has(w.access));
+
+  if (place){
+    return list
+      .map(w => Object.assign({}, w, { km: haversine(place.lat, place.lon, w.lat, w.lon) }))
+      .filter(w => w.km <= RADIUS_KM)
+      .sort((a, b) => a.km - b.km);
+  }
+  if (query){
+    const q = query.toLowerCase();
+    return list.filter(w =>
+      [w.name, w.where, w.species, w.kind, w.who, w.stamp].join(' ').toLowerCase().includes(q));
+  }
+  return list;
+}
+
+/* the one line under the name. Show the best real thing this record has,
+   and say plainly when it has nothing beyond a name and a pin. */
+function cardLine(w){
+  if (w.species !== 'Not recorded') return esc(w.species);
+  if (w.who !== 'Not recorded') return esc(w.who);
+  if (w.website) return esc(w.website.replace(/^https?:\/\//, '').replace(/\/$/, ''));
+  if (w.hours) return esc(w.hours);
+  return faint('Only the name and the place are recorded');
+}
+
+function card(w, i){
+  const where = w.where || (place ? place.county : '');
+  return `
+    <button class="permit" data-i="${i}">
+      <div class="p-top">
+        <div>
+          <div class="p-name">${esc(w.name)}</div>
+          <div class="p-where">${esc(w.kind)}${where ? ' · ' + esc(where) : ''}</div>
+        </div>
+        <span class="stamp ${STAMP_CLASS[w.access] || 's-unknown'}">${esc(w.stamp)}</span>
+      </div>
+      <div class="p-species">${cardLine(w)}</div>
+      <div class="p-foot">
+        <span class="p-price">${w.price === 'Not recorded' ? '' : esc(w.price)}</span>
+        <span class="p-ref">${w.km != null ? w.km.toFixed(1) + ' km' : ''}</span>
+      </div>
+    </button>`;
+}
+
+function render(){
+  const all = selected();
+  shown = all.slice(0, MAX_CARDS);
+  grid.innerHTML = shown.map(card).join('');
+
+  const more = all.length > MAX_CARDS ? `, nearest ${MAX_CARDS} shown` : '';
+  const word = all.length === 1 ? 'water' : 'waters';
+
+  if (place){
+    rtitle.textContent = `Waters near ${place.name}`;
+    rcount.textContent = all.length
+      ? `${num(all.length)} ${word} within ${RADIUS_KM} km${more}`
+      : `nothing within ${RADIUS_KM} km`;
+    emptyHead.textContent = 'No waters recorded near there';
+    emptyMsg.textContent = `Nothing in OpenStreetMap within ${RADIUS_KM} km of ${place.name}. That is a gap in the map, not proof there is no fishing.`;
+  } else if (query){
+    rtitle.textContent = `Waters matching “${query}”`;
+    rcount.textContent = all.length ? `${num(all.length)} ${word}${all.length > MAX_CARDS ? `, first ${MAX_CARDS} shown` : ''}` : 'nothing matches';
+    emptyHead.textContent = 'Nothing matches that';
+    emptyMsg.textContent = 'No place of that name, and no water with it in the name, the operator or the species list. Try a town or a postcode.';
+  } else {
+    rtitle.textContent = 'Every water in the register';
+    rcount.textContent = `${num(all.length)} ${word}${more}`;
+    emptyHead.textContent = 'Nothing to show';
+    emptyMsg.textContent = 'No water matches those filters.';
+  }
+
+  empty.hidden = shown.length > 0;
+}
+
+/* ---------------- search, location first ---------------- */
+
+const POSTCODE = /^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/;
+
+function tidyPlaces(raw){
+  const out = [], seen = new Set();
+  for (const r of raw){
+    if (typeof r.latitude !== 'number' || typeof r.longitude !== 'number') continue;
+    const county = r.county_unitary || r.region || '';
+    const key = (r.name_1 + '|' + county).toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ name: r.name_1, county, lat: r.latitude, lon: r.longitude });
+  }
+  return out.slice(0, 5);
+}
+
+function setPlace(p){
+  place = p;
+  pendingPlaces = [];
+  chips.innerHTML = '';
+  render();
+}
+
+function offerPlaces(hits){
+  pendingPlaces = hits;
+  chips.innerHTML =
+    `<span class="lbl">More than one place is called that. Which one?</span>` +
+    hits.map((h, i) =>
+      `<button class="chip" data-p="${i}">${esc(h.name)}${h.county ? ', ' + esc(h.county) : ''}</button>`
+    ).join('');
+}
+
+async function runSearch(text){
+  query = text.trim();
+  place = null;
+  pendingPlaces = [];
+  chips.innerHTML = '';
+
+  if (!query){ render(); return; }
+
+  const tidy = query.replace(/\s+/g, '').toUpperCase();
+  try {
+    if (POSTCODE.test(tidy)){
+      const j = await (await fetch(`${PIO}/postcodes/${encodeURIComponent(tidy)}`)).json();
+      if (j.status === 200 && j.result){
+        setPlace({
+          name: j.result.postcode,
+          county: j.result.admin_district || j.result.region || '',
+          lat: j.result.latitude,
+          lon: j.result.longitude
+        });
+        return;
+      }
+      /* invalid postcode comes back as 404 in the body, fall through to text */
+    } else {
+      const j = await (await fetch(`${PIO}/places?q=${encodeURIComponent(query)}&limit=10`)).json();
+      const hits = tidyPlaces(j.result || []);
+      if (hits.length === 1){ setPlace(hits[0]); return; }
+      if (hits.length > 1){ offerPlaces(hits); }
+    }
+  } catch (e){
+    /* lookup unavailable, plain text search still works */
+  }
+  render();
+}
+
+/* ---------------- wiring ---------------- */
+
+document.getElementById('keys').addEventListener('click', e => {
+  const b = e.target.closest('.key'); if (!b) return;
+  const k = b.dataset.k;
+  if (filters.has(k)){ filters.delete(k); b.setAttribute('aria-pressed','false'); }
+  else { filters.add(k); b.setAttribute('aria-pressed','true'); }
+  render();
+});
+
+const qEl = document.getElementById('q');
+let typing = null;
+qEl.addEventListener('input', () => {
+  clearTimeout(typing);
+  const v = qEl.value;
+  typing = setTimeout(() => runSearch(v), 320);
+});
+qEl.addEventListener('keydown', e => { if (e.key === 'Enter'){ clearTimeout(typing); runSearch(qEl.value); } });
+document.getElementById('go').addEventListener('click', () => { clearTimeout(typing); runSearch(qEl.value); });
+
+chips.addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  const p = pendingPlaces[Number(b.dataset.p)];
+  if (p){
+    setPlace(p);
+    document.getElementById('waters').scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+});
+
+document.querySelectorAll('[data-try]').forEach(b => b.addEventListener('click', async () => {
+  qEl.value = b.dataset.try;
+  await runSearch(b.dataset.try);
+  document.getElementById('waters').scrollIntoView({ behavior:'smooth', block:'start' });
+}));
+
+/* ---------------- detail sheet ---------------- */
+
+const bg = document.getElementById('sheetbg');
+const sheet = document.getElementById('sheet');
+
+function answerFor(w){
+  const season = CLOSE_SEASON_KIND[w.kind];
+  if (w.access === 'private')
+    return 'No. This is recorded as private water with no angling permitted.';
+  if (season === 'applies' && CLOSED_NOW)
+    return 'No. The river close season is running, 15 March to 15 June.';
+  if (!season && CLOSED_NOW)
+    return 'Only if this is not a river. The close season is running, 15 March to 15 June, and the kind of water has not been recorded.';
+  if (w.access === 'unknown')
+    return 'Nothing here says no, but who controls this water is not recorded. Get permission before you fish, and you need an Environment Agency rod licence.';
+  return ({
+    free:      'Yes. Recorded as free to fish. You still need an Environment Agency rod licence.',
+    ticket:    'Yes, with a ticket. You still need an Environment Agency rod licence.',
+    club:      'Yes, if you are a member. You still need an Environment Agency rod licence.',
+    syndicate: 'Yes, if you hold a place on the syndicate. You still need an Environment Agency rod licence.'
+  })[w.access] || 'Yes, as far as the record goes. You still need an Environment Agency rod licence.';
+}
+
+function closeSeasonRow(w){
+  const state = CLOSE_SEASON_KIND[w.kind];
+  if (state === 'applies'){
+    return CLOSED_NOW
+      ? '<span class="no">Running now</span>, 15 March to 15 June'
+      : 'Applies 15 March to 15 June, <span class="yes">not today</span>';
+  }
+  if (state === 'exempt') return 'Does not apply, it covers rivers, streams and drains';
+  return faint('Not known, the kind of water is not recorded.') +
+         ' The close season runs 15 March to 15 June on rivers, streams and drains.';
+}
+
+function openSheet(w){
+  const token = ++sheetToken;
+  const where = w.where || (place ? place.county : '');
+  const osmUrl = 'https://www.openstreetmap.org/' + w.osm;
+
+  sheet.innerHTML = `
+    <div class="sheet-head">
+      <div>
+        <h3 id="sheetname">${esc(w.name)}</h3>
+        <p>${esc(w.kind)}${where ? ' · ' + esc(where) : ''}${w.km != null ? ' · <span style="font-family:\'Space Mono\',monospace">' + w.km.toFixed(1) + ' km</span>' : ''}</p>
+      </div>
+      <button class="shut-x" id="closeSheet" aria-label="Close">×</button>
+    </div>
+    <div class="sheet-body">
+      <div class="answer">
+        <div class="q">Can I fish here today, ${esc(TODAY_LONG)}?</div>
+        <div class="a">${esc(answerFor(w))}</div>
+      </div>
+
+      <div class="block">
+        <h4>Getting on</h4>
+        <dl class="rows">
+          <div class="row"><dt>Who controls it</dt><dd>${w.who === 'Not recorded' ? faint('Not recorded') : esc(w.who)}</dd></div>
+          <div class="row"><dt>How you get on</dt><dd>${w.access === 'unknown' ? faint(w.accessNote || 'Access not recorded') : esc(w.accessNote || w.stamp)}</dd></div>
+          <div class="row"><dt>Cost</dt><dd>${w.price === 'Not recorded' ? faint('Not recorded') : esc(w.price)}</dd></div>
+          <div class="row"><dt>Species</dt><dd>${w.species === 'Not recorded' ? faint('Not recorded') : esc(w.species)}</dd></div>
+          <div class="row"><dt>Website</dt><dd>${w.website ? `<a href="${esc(w.website)}" target="_blank" rel="noopener">${esc(w.website.replace(/^https?:\/\//, ''))}</a>` : faint('Not recorded')}</dd></div>
+          <div class="row"><dt>Phone</dt><dd>${w.phone ? `<a href="tel:${esc(w.phone.replace(/\s+/g, ''))}">${esc(w.phone)}</a>` : faint('Not recorded')}</dd></div>
+          <div class="row"><dt>Email</dt><dd>${w.email ? `<a href="mailto:${esc(w.email)}">${esc(w.email)}</a>` : faint('Not recorded')}</dd></div>
+          ${w.hours ? `<div class="row"><dt>Open</dt><dd>${esc(w.hours)}</dd></div>` : ''}
+        </dl>
+      </div>
+
+      <div class="block">
+        <h4>Rules that apply</h4>
+        <dl class="rows">
+          <div class="row"><dt>Close season</dt><dd>${closeSeasonRow(w)}</dd></div>
+          <div class="row"><dt>Rod licence</dt><dd>Required in England and Wales from age 13. <a href="https://www.gov.uk/fishing-licences" target="_blank" rel="noopener">gov.uk/fishing-licences</a></dd></div>
+        </dl>
+      </div>
+
+      <div id="gaugeSlot" data-token="${token}"></div>
+
+      <div class="block">
+        <h4>Check this record</h4>
+        <dl class="rows">
+          <div class="row"><dt>Source</dt><dd><a href="${esc(osmUrl)}" target="_blank" rel="noopener">OpenStreetMap ${esc(w.osm)}</a></dd></div>
+        </dl>
+        <p class="src" style="margin-top:9px">Everything above is read from that OpenStreetMap element. If it is wrong or missing, it can be corrected there and this page picks it up on the next harvest.</p>
+      </div>
+    </div>`;
+
+  bg.classList.add('on');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('closeSheet').focus();
+  loadGauge(w, token);
+}
+
+function closeSheet(){
+  sheetToken++;
+  bg.classList.remove('on');
+  document.body.style.overflow = '';
+}
+
+/* ---------------- live river level, Environment Agency ---------------- */
+
+function asArray(v){ return Array.isArray(v) ? v : (v ? [v] : []); }
+
+async function latestLevel(notation){
+  const r = await fetch(`${EA}/${encodeURIComponent(notation)}/measures`);
+  if (!r.ok) return null;
+  const items = asArray((await r.json()).items)
+    .filter(m => m.parameterName === 'Water Level');
+  items.sort((a, b) => (b.qualifier === 'Stage') - (a.qualifier === 'Stage'));
+  for (const m of items){
+    let lr = m.latestReading;
+    if (typeof lr === 'string'){
+      try { lr = asArray((await (await fetch(lr)).json()).items)[0]; } catch (e){ lr = null; }
+    }
+    if (lr && typeof lr.value === 'number'){
+      return { value: lr.value, when: lr.dateTime, unit: m.unitName || 'm' };
+    }
+  }
+  return null;
+}
+
+async function loadGauge(w, token){
+  try {
+    const r = await fetch(`${EA}?parameter=level&lat=${w.lat}&long=${w.lon}&dist=${GAUGE_KM}`);
+    if (!r.ok) return;
+    const near = asArray((await r.json()).items)
+      .filter(s => s.notation && typeof s.lat === 'number' && typeof s.long === 'number')
+      .map(s => Object.assign({}, s, { km: haversine(w.lat, w.lon, s.lat, s.long) }))
+      .sort((a, b) => a.km - b.km);
+
+    /* nearest first, but a station with nothing to report is no use */
+    for (const st of near.slice(0, 3)){
+      if (token !== sheetToken) return;
+      const read = await latestLevel(st.notation);
+      if (read){ paintGauge(st, read, token); return; }
+    }
+  } catch (e){
+    /* no gauge block rather than a wrong number */
+  }
+}
+
+function paintGauge(st, read, token){
+  const slot = document.getElementById('gaugeSlot');
+  if (!slot || slot.dataset.token !== String(token) || token !== sheetToken) return;
+
+  const d = new Date(read.when);
+  const hhmm = d.toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' });
+  const sameDay = d.toDateString() === new Date().toDateString();
+  const when = sameDay
+    ? `updated ${hhmm} today`
+    : `updated ${hhmm} on ${d.toLocaleDateString('en-GB', { day:'numeric', month:'short' })}`;
+  const line = [st.label, st.riverName].filter(Boolean).join(', ');
+
+  slot.innerHTML = `
+    <div class="block">
+      <h4>River level right now</h4>
+      <div class="gauge">
+        <div class="gauge-read">${esc(read.value)}<span>${esc(read.unit)}</span></div>
+        <div class="gauge-txt"><b>${esc(line || st.notation)}</b>${esc(when)} · gauge ${st.km.toFixed(1)} km from this water</div>
+      </div>
+      <p class="src" style="margin-top:9px">Environment Agency real-time data API (Beta), Open Government Licence v3.
+        <a href="${EA}/${esc(st.notation)}" target="_blank" rel="noopener">Station ${esc(st.notation)}</a>.
+        A reading on its own, with no baseline to compare it against.</p>
+    </div>`;
+}
+
+grid.addEventListener('click', e => {
+  const c = e.target.closest('.permit'); if (!c) return;
+  const w = shown[Number(c.dataset.i)];
+  if (w) openSheet(w);
+});
+bg.addEventListener('click', e => { if (e.target === bg) closeSheet(); });
+document.addEventListener('click', e => { if (e.target.id === 'closeSheet') closeSheet(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && bg.classList.contains('on')) closeSheet(); });
+
+/* ---------------- load ---------------- */
+
+function paintNotice(){
+  if (!META){ noticeTxt.textContent = 'Waters from OpenStreetMap. Access and price are recorded for only some of them.'; return; }
+  const known = META.count - (META.breakdown.unknown || 0);
+  noticeTxt.textContent =
+    `${num(META.count)} UK waters from OpenStreetMap. How you get on is recorded for ${num(known)} of them, a price for ${num(META.withPrice)}.`;
+}
+
+(async function init(){
+  try {
+    const [w, m] = await Promise.all([
+      fetch('data/waters.json').then(r => r.json()),
+      fetch('data/meta.json').then(r => r.json()).catch(() => null)
+    ]);
+    WATERS = Array.isArray(w) ? w : [];
+    META = m;
+  } catch (e){
+    emptyHead.textContent = 'The register did not load';
+    emptyMsg.textContent = 'data/waters.json could not be read. Nothing is shown rather than something invented.';
+    noticeTxt.textContent = 'The water register did not load.';
+    return;
+  }
+  paintNotice();
+  render();
+})();
+</script>
+</body>
+</html>
