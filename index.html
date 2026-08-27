@@ -397,6 +397,7 @@ let pendingPlaces = [];
 let filters = new Set();
 let query = '';
 let place = null;          /* { name, county, lat, lon } */
+let awaitingPlace = null;  /* the name the user typed, while chips are on offer */
 let sheetToken = 0;
 
 const grid      = document.getElementById('grid');
@@ -498,6 +499,11 @@ function render(){
       : `nothing within ${RADIUS_KM} km`;
     emptyHead.textContent = 'No waters recorded near there';
     emptyMsg.textContent = `Nothing in OpenStreetMap within ${RADIUS_KM} km of ${place.name}. That is a gap in the map, not proof there is no fishing.`;
+  } else if (awaitingPlace){
+    rtitle.textContent = `Which ${awaitingPlace}?`;
+    rcount.textContent = `${pendingPlaces.length} places match`;
+    emptyHead.textContent = 'Pick a place above';
+    emptyMsg.textContent = `More than one place is called ${awaitingPlace}. Choose one and the waters near it are listed, nearest first.`;
   } else if (query){
     rtitle.textContent = `Waters matching “${query}”`;
     rcount.textContent = all.length ? `${num(all.length)} ${word}` + (capped ? `, first ${MAX_CARDS} shown` : '') : 'nothing matches';
@@ -533,12 +539,14 @@ function tidyPlaces(raw){
 function setPlace(p){
   place = p;
   pendingPlaces = [];
+  awaitingPlace = null;
   chips.innerHTML = '';
   render();
 }
 
-function offerPlaces(hits){
+function offerPlaces(hits, typed){
   pendingPlaces = hits;
+  awaitingPlace = typed;
   chips.innerHTML =
     `<span class="lbl">More than one place is called that. Which one?</span>` +
     hits.map((h, i) =>
@@ -550,6 +558,7 @@ async function runSearch(text){
   query = text.trim();
   place = null;
   pendingPlaces = [];
+  awaitingPlace = null;
   chips.innerHTML = '';
 
   if (!query){ render(); return; }
@@ -572,7 +581,7 @@ async function runSearch(text){
       const j = await (await fetch(`${PIO}/places?q=${encodeURIComponent(query)}&limit=10`)).json();
       const hits = tidyPlaces(j.result || []);
       if (hits.length === 1){ setPlace(hits[0]); return; }
-      if (hits.length > 1){ offerPlaces(hits); }
+      if (hits.length > 1){ offerPlaces(hits, query); }
     }
   } catch (e){
     /* lookup unavailable, plain text search still works */
